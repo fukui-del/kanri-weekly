@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経営管理部 週報 | かものはしプロジェクト</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #0a3d2e;
+    --green-mid: #1a6b4a;
+    --green-main: #2d9966;
+    --green-light: #e8f5ef;
+    --green-pale: #f4faf7;
+    --ink: #1a1f1c;
+    --ink-mid: #4a5550;
+    --ink-light: #8a9990;
+    --border: #d4e4dd;
+    --white: #ffffff;
+    --bg: #f7faf8;
+    --amber: #c47a1a;
+    --amber-bg: #fef7ec;
+    --blue: #1a5fa0;
+    --blue-bg: #eef4fc;
+    --purple: #6b3fa0;
+    --purple-bg: #f3eefb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--green-dark);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    gap: 1rem;
+  }
+
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--green-main);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-mark svg { width: 16px; height: 16px; }
+
+  .header-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'DM Mono', monospace;
+    margin-left: auto;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+  }
+
+  .hero-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--green-main);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-date {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .oneliner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green-light);
+    border-left: 3px solid var(--green-main);
+    padding: 10px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .oneliner-icon { font-size: 16px; }
+
+  .oneliner-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--green-dark);
+  }
+
+  /* ─── WEEK NAV ─── */
+  .week-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .week-nav-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+  }
+
+  .week-tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--ink-light);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .week-tab:hover { color: var(--ink-mid); }
+
+  .week-tab.active {
+    color: var(--green-main);
+    border-bottom-color: var(--green-main);
+    font-weight: 700;
+  }
+
+  /* ─── MAIN ─── */
+  .main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* ─── SECTION CARDS ─── */
+  .section-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .section-card:nth-child(1) { animation-delay: 0.05s; }
+  .section-card:nth-child(2) { animation-delay: 0.1s; }
+  .section-card:nth-child(3) { animation-delay: 0.15s; }
+  .section-card:nth-child(4) { animation-delay: 0.2s; }
+  .section-card:nth-child(5) { animation-delay: 0.25s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-header:hover { background: var(--green-pale); }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .icon-green  { background: var(--green-light); }
+  .icon-amber  { background: var(--amber-bg); }
+  .icon-blue   { background: var(--blue-bg); }
+  .icon-purple { background: var(--purple-bg); }
+
+  .section-meta { flex: 1; min-width: 0; }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-left: 8px;
+    background: var(--green-light);
+    color: var(--green-mid);
+  }
+
+  .section-chevron {
+    font-size: 16px;
+    color: var(--ink-light);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .section-card.open .section-chevron { transform: rotate(90deg); }
+
+  .section-body {
+    display: none;
+    padding: 4px 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-card.open .section-body { display: block; }
+
+  .entry {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .entry:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .entry-label {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--green-main);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .entry-text {
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+  }
+
+  .entry-text strong { color: var(--ink); font-weight: 700; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .tag-green  { background: var(--green-light);  color: var(--green-mid);  border-color: #b5dfc9; }
+  .tag-amber  { background: var(--amber-bg);      color: var(--amber);      border-color: #f5d9a0; }
+  .tag-blue   { background: var(--blue-bg);       color: var(--blue);       border-color: #b0cfee; }
+  .tag-purple { background: var(--purple-bg);     color: var(--purple);     border-color: #ccb8e8; }
+
+  /* ─── PAST WEEKS ─── */
+  .past-section {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .past-section-title {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .past-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .past-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .past-card:hover {
+    border-color: var(--green-main);
+    background: var(--green-pale);
+  }
+
+  .past-card-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .past-card-summary {
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    margin-top: 4rem;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: var(--ink-light);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--ink-light);
+    margin-top: 4px;
+    opacity: 0.6;
+  }
+
+  /* ─── HOW TO USE BOX ─── */
+  .howto {
+    background: var(--green-light);
+    border: 1px solid #b5dfc9;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .howto-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+  }
+
+  .howto-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .howto-list li {
+    font-size: 12px;
+    color: var(--green-mid);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .howto-list .step {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--green-main);
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 1.5rem 1rem 1.25rem; }
+    .main { padding: 1.25rem 1rem; }
+    .hero-date { font-size: 20px; }
+    .week-nav { padding: 0 1rem; }
+    header { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="8" cy="8" r="6" stroke="white" stroke-width="1.5"/>
+      <path d="M5 8.5C5.5 10 6.5 11 8 11C9.5 11 10.5 10 11 8.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="6" cy="7" r="0.8" fill="white"/>
+      <circle cx="10" cy="7" r="0.8" fill="white"/>
+    </svg>
+  </div>
+  <span class="header-title">経営管理部 週報</span>
+  <span class="header-sub">かものはしプロジェクト</span>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Weekly Report</div>
+    <div class="hero-date">2026年3月24日（火）〜 3月31日（月）</div>
+    <div class="oneliner">
+      <span class="oneliner-icon">💬</span>
+      <span class="oneliner-text">ルール整備ウィーク。育休規則の制度化と押印ルール大改訂が並走した週。</span>
+    </div>
+  </div>
+</div>
+
+<nav class="week-nav">
+  <div class="week-nav-inner">
+    <button class="week-tab active" onclick="switchWeek(this, 'week-current')">3/24〜3/31</button>
+    <button class="week-tab" onclick="switchWeek(this, 'week-past1')">3/17〜3/23</button>
+    <button class="week-tab" onclick="switchWeek(this, 'week-past2')">3/10〜3/16</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ── HOWTO（Google Sites利用時は削除） ── -->
+  <div class="howto">
+    <div class="howto-title">📌 このページの使い方（管理者向け）</div>
+    <ul class="howto-list">
+      <li><span class="step">1</span>毎週月曜にClaudeへ「今週の経営管理部まとめて」と依頼する</li>
+      <li><span class="step">2</span>出てきた内容でこのHTMLを更新（ヒーローの日付・ひとこと・各セクション）</li>
+      <li><span class="step">3</span>Google Sitesにアップロード or 埋め込み → SlackにURLを投稿</li>
+    </ul>
+  </div>
+
+  <!-- ── CURRENT WEEK ── -->
+  <div id="week-current">
+
+    <!-- MTG -->
+    <div class="section-card open">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon icon-green">📋</div>
+        <div class="section-meta">
+          <span class="section-title">MTG・週例<span class="section-badge">2件</span></span>
+        </div>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-body">
+        <div class="entry">
+          <div class="entry-label">3/23 週例（持越し）</div>
+          <div class="entry-text">
+            <strong>オーセンティックワークスとの基本契約</strong>を4月1日から1年更新することを決定。古江さんの契約形態を週4日・7時間/日に変更。育休規則の実装準備や昇格基準の見直しも月末までに完了予定。
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-label">3/30 週例</div>
+          <div class="entry-text">
+            福井さんのフルタイム勤務移行を確認。採用選考中の<strong>長嶋さんの担当を野溝さんに決定</strong>。賞与フローの検討を開始。10万円超の単一案件のみ報告対象とするマニュアルを追加することも決定。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ルール更新 -->
+    <div class="section-card open">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon icon-purple">📝</div>
+        <div class="section-meta">
+          <span class="section-title">ルール・マニュアル更新<span class="section-badge">3件</span></span>
+        </div>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-body">
+        <div class="entry">
+          <div class="entry-label">兼業・副業規則 ／ 育児・介護休業規則（3/27）</div>
+          <div class="entry-text">
+            理事会で承認。柔軟な働き方の実態をあらためて<strong>制度として明文化</strong>。育休・介護への意向確認を定期実施する仕組みを4月から新設。
+          </div>
+          <div class="tags">
+            <span class="tag tag-purple">兼業・副業規則</span>
+            <span class="tag tag-purple">育児・介護休業規則</span>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-label">押印・契約ルール 大改訂（3/31）</div>
+          <div class="entry-text">
+            「電子契約＝一律福井さん宛」を廃止。<strong>書類の中身（丸印相当か角印相当か）で押印者を使い分ける</strong>方式に変更。石川さん（かもスタ）の問い合わせをきっかけに発覚・対応。全体周知済み・申請フォームとマニュアル（P.7/16/20）にも反映。
+          </div>
+          <div class="tags">
+            <span class="tag tag-purple">押印申請フォーム更新</span>
+            <span class="tag tag-purple">契約手続きマニュアル更新</span>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-label">経営管理全体マニュアル一覧 更新（3/31）</div>
+          <div class="entry-text">
+            経理・人事・総務IT・法務・会員オペなど全9章を更新。辻さんが最終更新。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 入退職 -->
+    <div class="section-card open">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon icon-green">🆕</div>
+        <div class="section-meta">
+          <span class="section-title">入退職・受け入れ準備<span class="section-badge">3名</span></span>
+        </div>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-body">
+        <div class="entry">
+          <div class="entry-label">4/1 入職</div>
+          <div class="entry-text">
+            入沢さん・古江さん（正職員）、水野さん（業務委託）の3名のオリエン日程を渡来さんが調整完了。各事業部ブリーフィングは4/2〜23で設定。
+          </div>
+          <div class="tags">
+            <span class="tag tag-green">入沢さん（正職員）</span>
+            <span class="tag tag-green">古江さん（正職員）</span>
+            <span class="tag tag-green">水野さん（業務委託）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 法務・契約 -->
+    <div class="section-card">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon icon-amber">⚖️</div>
+        <div class="section-meta">
+          <span class="section-title">法務・契約対応<span class="section-badge">2件</span></span>
+        </div>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-body">
+        <div class="entry">
+          <div class="entry-label">Hearth開催に伴う外部団体との契約</div>
+          <div class="entry-text">
+            曽根原さんが発端で関口さんとのアポを調整。法務担当の平野さん・福井さんが対応窓口に（3/24〜26）。
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-label">JaNISSへのセキュリティ研修依頼（3/30）</div>
+          <div class="entry-text">
+            下半期から紛争地域への出張を検討している新規事業チームのため、NPO向けカスタマイズ研修を依頼できないか相談中。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div class="section-card">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon icon-blue">🤖</div>
+        <div class="section-meta">
+          <span class="section-title">AI・システム</span>
+        </div>
+        <span class="section-chevron">›</span>
+      </div>
+      <div class="section-body">
+        <div class="entry">
+          <div class="entry-text">
+            福井さんが「採用・経理業務の定型作業AI自動化が実務レベルで楽になりそう」と言及。<strong>5月入職の長嶋さん（元LINE/Yahoo、AI推進経験者）</strong>が加わるタイミングで本格実装フェーズへ。平野さんもAI研修の社内展開を検討中。
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- /week-current -->
+
+  <!-- ── PAST WEEKS (placeholder) ── -->
+  <div id="week-past1" style="display:none">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon icon-green">📋</div>
+        <div class="section-meta"><span class="section-title">この週のデータはまだ入力されていません</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="week-past2" style="display:none">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon icon-green">📋</div>
+        <div class="section-meta"><span class="section-title">この週のデータはまだ入力されていません</span></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-text">経営管理部 週報 — かものはしプロジェクト</div>
+    <div class="footer-note">このページはClaudeが自動生成した週報をもとに作成しています</div>
+  </div>
+</footer>
+
+<script>
+  function toggleSection(header) {
+    const card = header.closest('.section-card');
+    card.classList.toggle('open');
+  }
+
+  function switchWeek(btn, weekId) {
+    document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#week-current, #week-past1, #week-past2').forEach(el => {
+      el.style.display = 'none';
+    });
+    document.getElementById(weekId).style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
